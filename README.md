@@ -17,7 +17,7 @@
 
 # Superslice for Java
 
-Slice 3D models on the real Bambu Studio, Creality Print, ElegooSlicer and PrusaSlicer engines and get print time, filament use and a price back.
+Superslice is a slicing API for 3D print quotes: send a model and get print time, filament use and a price from the real Bambu Studio, PrusaSlicer, Creality Print or ElegooSlicer engine.
 
 Java 11 or newer. The only dependency is Jackson (`jackson-databind`). Requests use `java.net.http.HttpClient`. Response types are immutable classes with getters (not records) so the library runs on Java 11.
 
