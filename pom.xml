@@ -61,8 +61,7 @@
     </plugins>
   </build>
 
-  <!-- Maven Central release: mvn -P release deploy (needs a GPG key and a
-       central.sonatype.com token in ~/.m2/settings.xml, server id "central"). -->
+  <!-- Maven Central release: run by .github/workflows/release.yml on a v* tag. -->
   <profiles>
     <profile>
       <id>release</id>
@@ -101,6 +100,12 @@
                 <goals><goal>sign</goal></goals>
               </execution>
             </executions>
+            <configuration>
+              <gpgArguments>
+                <arg>--pinentry-mode</arg>
+                <arg>loopback</arg>
+              </gpgArguments>
+            </configuration>
           </plugin>
           <plugin>
             <groupId>org.sonatype.central</groupId>
@@ -109,6 +114,7 @@
             <extensions>true</extensions>
             <configuration>
               <publishingServerId>central</publishingServerId>
+              <autoPublish>true</autoPublish>
             </configuration>
           </plugin>
         </plugins>
