@@ -23,17 +23,7 @@ Java 11 or newer. The only dependency is Jackson (`jackson-databind`). Requests 
 
 ## Install
 
-The package is not yet published to Maven Central. Until it is, install it from GitHub.
-
-Clone it and install it into your local Maven repository:
-
-```sh
-git clone https://github.com/superslice-co/superslice-java.git
-cd superslice-java
-mvn install
-```
-
-Then depend on it:
+Maven:
 
 ```xml
 <dependency>
@@ -41,6 +31,12 @@ Then depend on it:
   <artifactId>superslice-java</artifactId>
   <version>0.1.0</version>
 </dependency>
+```
+
+Gradle:
+
+```kotlin
+implementation("co.superslice:superslice-java:0.1.0")
 ```
 
 ## Quickstart
