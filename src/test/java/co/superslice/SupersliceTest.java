@@ -96,10 +96,10 @@ class SupersliceTest {
     }
 
     @Test void problemJsonMapsToEachErrorClass() {
-        int[] statuses = {400, 413, 401, 402, 403, 404, 409, 429, 503};
+        int[] statuses = {400, 413, 401, 402, 403, 404, 409, 410, 429, 503};
         Class<?>[] classes = {InvalidRequestException.class, InvalidRequestException.class, AuthenticationException.class,
                 PlanLimitException.class, PermissionException.class, NotFoundException.class, ConflictException.class,
-                RateLimitException.class, ServerException.class};
+                RetiredException.class, RateLimitException.class, ServerException.class};
         Superslice c = Superslice.builder().apiKey("k").baseUrl(mock.url()).maxRetries(0).build();
         for (int i = 0; i < statuses.length; i++) {
             String body = "{\"type\":\"https://docs.superslice.co/errors#x\",\"title\":\"T\",\"status\":" + statuses[i]

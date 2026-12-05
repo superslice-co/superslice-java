@@ -117,6 +117,7 @@ Every error extends `SupersliceException` (unchecked) and carries `getStatus()`,
 | `PermissionException` | 403 |
 | `NotFoundException` | 404 |
 | `ConflictException` | 409 |
+| `RetiredException` | 410: the slicer version named, or every version picked, has retired |
 | `RateLimitException` | 429 |
 | `InvalidRequestException` | 400, 413 |
 | `PlanLimitException` | 402 |

@@ -190,6 +190,7 @@ final class Http {
             case 403: return new PermissionException(msg, status, code, title, errs, retryAfter, raw, null);
             case 404: return new NotFoundException(msg, status, code, title, errs, retryAfter, raw, null);
             case 409: return new ConflictException(msg, status, code, title, errs, retryAfter, raw, null);
+            case 410: return new RetiredException(msg, status, code, title, errs, retryAfter, raw, null);
             case 429: return new RateLimitException(msg, status, code, title, errs, retryAfter, raw, null);
             case 400: case 413: case 422:
                 return new InvalidRequestException(msg, status, code, title, errs, retryAfter, raw, null);
