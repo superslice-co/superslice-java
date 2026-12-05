@@ -45,7 +45,7 @@ class SupersliceTest {
         Slice s = client.slices().get("job_1");
         assertEquals("job_1", s.getId());
         assertEquals("Bearer test-key", mock.last().headers.get("authorization"));
-        assertEquals("superslice-java/0.1.0", mock.last().headers.get("user-agent"));
+        assertEquals("superslice-java/" + Superslice.VERSION, mock.last().headers.get("user-agent"));
         assertEquals("/v1/slices/job_1", mock.last().rawPath);
     }
 
@@ -228,11 +228,13 @@ class SupersliceTest {
     }
 
     @Test void slicersUpdateSendsPut() {
-        mock.reply(200, "{\"slicer\":\"bambu-studio\",\"mode\":\"pick\",\"engine_releases\":[\"r1\"],\"default_engine_release\":\"r1\"}");
-        Slicer s = client.slicers().update("bambu-studio", "pick", List.of("r1"));
+        mock.reply(200, "{\"slicer\":\"bambu-studio\",\"mode\":\"pick\",\"engine_releases\":[\"r1\"],\"default_engine_release\":\"r1\","
+            + "\"versions\":[{\"app_version\":\"02.09.01.70\",\"presets\":\"latest\",\"engine_release\":\"r1\"}]}");
+        Slicer s = client.slicers().update("bambu-studio", "pick", List.of(SlicerVersionChoice.latest("02.09.01.70")));
         assertEquals("PUT", mock.last().method);
         assertEquals("/v1/slicers/bambu-studio", mock.last().rawPath);
-        assertEquals("{\"mode\":\"pick\",\"engine_releases\":[\"r1\"]}", mock.last().bodyText());
+        assertEquals("{\"mode\":\"pick\",\"versions\":[{\"app_version\":\"02.09.01.70\",\"presets\":\"latest\"}]}", mock.last().bodyText());
         assertEquals("r1", s.getDefaultEngineRelease());
+        assertEquals("r1", s.getVersions().get(0).getEngineRelease());
     }
 }

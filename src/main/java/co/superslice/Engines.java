@@ -18,6 +18,11 @@ public final class Engines {
         return Http.list(http.request("GET", "/v1/engines", null, null, null), Engine.class);
     }
 
+    /** Like {@link #list()}, but also returns retired releases, for a changelog. */
+    public List<Engine> listAll() {
+        return Http.list(http.request("GET", "/v1/engines", Collections.singletonMap("status", "all"), null, null), Engine.class);
+    }
+
     public List<Printer> printers(String release) {
         return Http.list(http.request("GET", path(release, "printers"), null, null, null), Printer.class);
     }

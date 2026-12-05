@@ -18,11 +18,11 @@ public final class Slicers {
     /** @param mode "off", "latest" or "pick" */
     public Slicer update(String slicer, String mode) { return update(slicer, mode, null); }
 
-    /** @param engineReleases required when mode is "pick" */
-    public Slicer update(String slicer, String mode, List<String> engineReleases) {
+    /** @param versions required when mode is "pick" */
+    public Slicer update(String slicer, String mode, List<SlicerVersionChoice> versions) {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("mode", mode);
-        if (engineReleases != null) m.put("engine_releases", engineReleases);
+        if (versions != null) m.put("versions", versions);
         return Http.convert(http.request("PUT", "/v1/slicers/" + Http.enc(slicer), null, Http.json(m), null), Slicer.class);
     }
 }
