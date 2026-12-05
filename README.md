@@ -29,14 +29,14 @@ Maven:
 <dependency>
   <groupId>co.superslice</groupId>
   <artifactId>superslice-java</artifactId>
-  <version>1.1.0</version>
+  <version>1.1.1</version>
 </dependency>
 ```
 
 Gradle:
 
 ```kotlin
-implementation("co.superslice:superslice-java:1.1.0")
+implementation("co.superslice:superslice-java:1.1.1")
 ```
 
 ## Quickstart
