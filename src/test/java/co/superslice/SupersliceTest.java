@@ -221,9 +221,11 @@ class SupersliceTest {
         assertNull(client.pricing().get());
         PricingRules r = client.pricing().set(new PricingParams(true, "USD", "2",
                 List.of(new PricingParams.Line("Filament", "gram", "0.1",
-                        List.of(PricingParams.Variation.byName("filament", "bambu-studio", "Bambu PLA Basic", "0.2"))))));
+                        List.of(PricingParams.Variation.byName("filament", "bambu-studio", "Bambu PLA Basic", "0.2"),
+                                PricingParams.Variation.supports(true, "0.3"))))));
         assertEquals("PUT", mock.last().method);
-        assertTrue(mock.last().bodyText().contains("\"variations\":[{\"kind\":\"filament\",\"slicer\":\"bambu-studio\",\"preset\":\"Bambu PLA Basic\",\"amount\":\"0.2\"}]"));
+        assertTrue(mock.last().bodyText().contains("\"variations\":[{\"kind\":\"filament\",\"slicer\":\"bambu-studio\",\"preset\":\"Bambu PLA Basic\",\"amount\":\"0.2\"},"
+                + "{\"kind\":\"supports\",\"value\":\"on\",\"amount\":\"0.3\"}]"));
         assertEquals("USD", r.getCurrency());
     }
 

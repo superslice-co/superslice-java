@@ -62,38 +62,59 @@ public final class PricingParams {
         }
     }
 
-    /** A different amount for one printer ("machine") or filament. */
+    /** A different amount when a slice matches: a preset, supports on or off, a setting or a metadata value. The first match wins. */
     public static final class Variation {
         private final String kind;
         private final String slicer;
         private final String amount;
         private final String preset;
         private final String presetId;
+        private final String key;
+        private final String value;
 
-        private Variation(String kind, String slicer, String amount, String preset, String presetId) {
+        private Variation(String kind, String slicer, String amount, String preset, String presetId, String key, String value) {
             this.kind = kind;
             this.slicer = slicer;
             this.amount = amount;
             this.preset = preset;
             this.presetId = presetId;
+            this.key = key;
+            this.value = value;
         }
 
-        /** Match a built-in or own preset by name. kind is "filament" or "machine". */
+        /** Match a built-in or own preset by name. kind is "filament", "machine" or "process". */
         public static Variation byName(String kind, String slicer, String preset, String amount) {
-            return new Variation(kind, slicer, amount, preset, null);
+            return new Variation(kind, slicer, amount, preset, null, null, null);
         }
 
         /** Match one of your own presets by id; stays matched when the preset is renamed. */
         public static Variation byPresetId(String kind, String slicer, String presetId, String amount) {
-            return new Variation(kind, slicer, amount, null, presetId);
+            return new Variation(kind, slicer, amount, null, presetId, null, null);
+        }
+
+        /** Match slices that print with supports (on) or without (off). */
+        public static Variation supports(boolean on, String amount) {
+            return new Variation("supports", null, amount, null, null, null, on ? "on" : "off");
+        }
+
+        /** Match slices that changed a setting to this value, such as sparse_infill_density 40%. */
+        public static Variation setting(String slicer, String key, String value, String amount) {
+            return new Variation("setting", slicer, amount, null, null, key, value);
+        }
+
+        /** Match slices sent with this metadata value, such as colour red. */
+        public static Variation metadata(String key, String value, String amount) {
+            return new Variation("metadata", null, amount, null, null, key, value);
         }
 
         Map<String, Object> toMap() {
             Map<String, Object> m = new LinkedHashMap<>();
             m.put("kind", kind);
-            m.put("slicer", slicer);
+            if (slicer != null) m.put("slicer", slicer);
             if (preset != null) m.put("preset", preset);
             if (presetId != null) m.put("preset_id", presetId);
+            if (key != null) m.put("key", key);
+            if (value != null) m.put("value", value);
             m.put("amount", amount);
             return m;
         }
