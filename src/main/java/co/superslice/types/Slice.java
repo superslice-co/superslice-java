@@ -10,6 +10,8 @@ public class Slice {
     private SliceEngine engine;
     private SlicePreset preset;
     private Map<String, String> overrides;
+    private Double scale;
+    private boolean orient;
     private SliceResult result;
     private ErrorInfo error;
     private Price price;
@@ -25,6 +27,9 @@ public class Slice {
     public SliceEngine getEngine() { return engine; }
     public SlicePreset getPreset() { return preset; }
     public Map<String, String> getOverrides() { return overrides; }
+    /** null when sliced as uploaded. */
+    public Double getScale() { return scale; }
+    public boolean getOrient() { return orient; }
     public SliceResult getResult() { return result; }
     public ErrorInfo getError() { return error; }
     public Price getPrice() { return price; }

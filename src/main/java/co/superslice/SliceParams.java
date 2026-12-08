@@ -55,6 +55,10 @@ public final class SliceParams {
         /** For a 3MF: "preset", "model" or "both". */
         public Builder modelSettings(String mode) { fields.put("model_settings", mode); return this; }
         public Builder plateType(String plateType) { fields.put("plate_type", plateType); return this; }
+        /** The model's size in percent, 10 to 1000; 100 is as uploaded. Not on creality-print. */
+        public Builder scale(double percent) { fields.put("scale", percent); return this; }
+        /** Let the slicer turn the model to print best. bambu-studio and elegoo-slicer only. */
+        public Builder orient(boolean orient) { fields.put("orient", orient); return this; }
 
         public Builder supports(boolean enabled) { return supports(enabled, null, null); }
 
