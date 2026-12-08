@@ -14,7 +14,7 @@ public final class Presets {
 
     Presets(Http http) { this.http = http; }
 
-    /** Upload a preset file (.json, .zip, .bbscfg, .bbsflmt, .ini). The API may create several presets. */
+    /** Upload a preset file (.json, .zip, .bbscfg, .bbsflmt, .elegoo_printer, .elegoo_filament, .ini). The API may create several presets. */
     public List<Preset> create(Path file, String slicer) {
         try {
             return create(file.getFileName().toString(), Files.readAllBytes(file), slicer);
